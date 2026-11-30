@@ -8,7 +8,6 @@ import java.lang.management.MemoryUsage;
 import lucee.loader.engine.CFMLEngine;
 import lucee.loader.engine.CFMLEngineFactory;
 import lucee.runtime.PageContext;
-import lucee.runtime.exp.FunctionException;
 import lucee.runtime.exp.PageException;
 import lucee.runtime.type.Query;
 import lucee.runtime.type.Struct;
@@ -51,8 +50,8 @@ public class GetMemoryUsage extends FunctionSupport {
 			filter = MemoryType.NON_HEAP;
 		}
 		else {
-			throw new FunctionException(pc, "GetMemoryUsage", 1, "type",
-					"invalid value [" + type + "], valid values are [heap,non_heap]");
+			throw CFMLEngineFactory.getInstance().getExceptionUtil().createApplicationException(
+					"GetMemoryUsage: invalid value [" + type + "], valid values are [heap,non_heap]");
 		}
 		return jvmMemory(filter);
 	}
