@@ -40,9 +40,16 @@
 		<member-name>GetMemoryUsage</member-name>
 		<class maven="{maven}">org.lucee.extension.sysmon.functions.GetMemoryUsage</class>
 		<keywords>system, memory, ram, usage</keywords>
-		<description>Returns memory usage information: total, used, available, and percent used.</description>
+		<description>With no argument, returns OS memory usage: total, used, available, and percent used. With type heap or non_heap, returns the same JVM memory-pool query as the core GetMemoryUsage function.</description>
+		<argument>
+			<name>type</name>
+			<type>string</type>
+			<required>No</required>
+			<default></default>
+			<description>Optional. heap or non_heap for JVM memory pool usage (core-compatible). Omit for OS memory usage.</description>
+		</argument>
 		<return>
-			<type>struct</type>
+			<type>any</type>
 		</return>
 	</function>
 
