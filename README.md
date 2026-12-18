@@ -75,7 +75,7 @@ This generates the extension file (`.lex`) in the target directory.
 
 The extension uses:
 - **OSHI** (6.6.1) - Operating System and Hardware Information library
-- **Java 17+**
+- **Java 11+**
 - **Maven** for building
 
 See the [Lucee Maven-based Extensions Guide](https://raw.githubusercontent.com/lucee/lucee-docs/refs/heads/master/docs/recipes/maven-based-extensions.md) for more details.
